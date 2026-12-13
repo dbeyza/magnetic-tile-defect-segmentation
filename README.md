@@ -126,6 +126,104 @@ latency. Inference measurements were performed on the
 same GPU with a batch size of 1, using 50 warm-up
 iterations followed by 300 repetitions.
 
+## Visual Results and Model Architectures
+
+The figures and tables below are supplied manuscript illustrations. Qualitative examples and training curves are presented as supplied; they are not newly generated benchmark results.
+
+### Dataset Examples
+
+![Dataset samples and ground-truth masks (Figure 1).](results/figures/dataset/dataset_samples.png)
+
+*Dataset samples and ground-truth masks (Figure 1).*
+
+### Model Architectures
+
+![U-Net architecture (Figure 2; reference [22] in the manuscript).](results/figures/architectures/unet.png)
+
+*U-Net architecture (Figure 2; reference [22] in the manuscript).*
+
+![Attention U-Net architecture (Figure 3; reference [24]).](results/figures/architectures/attention_unet.png)
+
+*Attention U-Net architecture (Figure 3; reference [24]).*
+
+![ResNet34-based U-Net architecture (Figure 4; reference [25]).](results/figures/architectures/resnet34_unet.png)
+
+*ResNet34-based U-Net architecture (Figure 4; reference [25]).*
+
+![U-Net++ architecture (Figure 5; reference [28]).](results/figures/architectures/unet_plus_plus.png)
+
+*U-Net++ architecture (Figure 5; reference [28]).*
+
+Architecture reference numbers refer to the associated manuscript bibliography.
+
+### Quantitative Test Results
+
+![Defective and defect-free test results (Tables 4 and 5).](results/figures/tables/defective_and_defect_free_results.png)
+
+*Defective and defect-free test results (Tables 4 and 5).*
+
+![Results on all 174 test images (Table 6).](results/figures/tables/all_test_results.png)
+
+*Results on all 174 test images (Table 6).*
+
+### Qualitative Predictions and Training Curves
+
+#### U-Net
+
+![U-Net qualitative predictions (Figure 6; displayed threshold: 0.7).](results/figures/predictions/unet.png)
+
+*U-Net qualitative predictions (Figure 6; displayed threshold: 0.7).*
+
+![U-Net training and validation curves (Figure 7).](results/figures/curves/unet.png)
+
+*U-Net training and validation curves (Figure 7).*
+
+#### Attention U-Net
+
+![Attention U-Net qualitative predictions (Figure 8).](results/figures/predictions/attention_unet.png)
+
+*Attention U-Net qualitative predictions (Figure 8).*
+
+![Attention U-Net training and validation curves (Figure 9).](results/figures/curves/attention_unet.png)
+
+*Attention U-Net training and validation curves (Figure 9).*
+
+#### ResNet34 U-Net
+
+![ResNet34 U-Net qualitative predictions (Figure 10).](results/figures/predictions/resnet34_unet.png)
+
+*ResNet34 U-Net qualitative predictions (Figure 10).*
+
+![ResNet34 U-Net training and validation curves (Figure 11).](results/figures/curves/resnet34_unet.png)
+
+*ResNet34 U-Net training and validation curves (Figure 11).*
+
+#### U-Net++
+
+![U-Net++ qualitative predictions (Figure 12).](results/figures/predictions/unet_plus_plus.png)
+
+*U-Net++ qualitative predictions (Figure 12).*
+
+![U-Net++ training and validation curves (Figure 13).](results/figures/curves/unet_plus_plus.png)
+
+*U-Net++ training and validation curves (Figure 13).*
+
+### Cross-model Qualitative Comparison
+
+![Qualitative comparison of all four architectures (Figure 14).](results/figures/predictions/model_comparison.png)
+
+*Qualitative comparison of all four architectures (Figure 14).*
+
+### Computational Efficiency
+
+![Computational cost comparison (Table 9).](results/figures/tables/computational_cost.png)
+
+*Computational cost comparison (Table 9).*
+
+### Interpretation Note
+
+The displayed U-Net qualitative example uses a threshold of 0.7. This illustration should not be assumed to use the same threshold as the quantitative benchmark. The provenance of the supplied training curves has not been independently verified.
+
 ### Reproducibility Considerations
 
 The experimental protocol was designed to support
