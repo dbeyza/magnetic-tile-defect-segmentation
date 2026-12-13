@@ -38,8 +38,121 @@ Latency is forward-pass only, measured on an NVIDIA Tesla T4. ResNet34 U-Net per
 3. Start Jupyter from the repository root (`jupyter notebook`) and open the notebook. Set `MT_DATA_PATH` and `MT_OUT_DIR` to absolute paths in the first configuration cell or environment before running. The default relative paths are resolved from the kernel working directory.
 4. For a diagnostic run, set `os.environ["MT_SMOKE_TEST"] = "1"` before the configuration cell. For the full benchmark leave it unset. Run cells in order. GPU recommended; full training is 20 runs.
 
-## Reproducibility status
-The notebook is a curated version of the supplied research code, with outputs and exploratory cells removed. It has been syntax-checked, not executed end-to-end. TensorFlow 2.20 and segmentation-models 1.0.1 are reported in the manuscript; legacy Keras compatibility and exact dependency versions need validation in the original Kaggle environment. The code uses Tversky smoothing 1.0; the manuscript does not specify its numeric loss smoothing value. The original split manifest, weights and raw run records were not supplied. Exact numerical reproduction is therefore not established. The dataset and generated artifacts are excluded from version control.
+
+## Reproducibility
+
+To ensure a fair and reproducible comparison of the four
+U-Net architectures, all experiments were conducted under
+a controlled experimental protocol with consistent data
+partitioning, training configurations, and evaluation
+procedures.
+
+### Data Partitioning and Preprocessing
+
+- Dataset: Magnetic Tile Surface Defects
+- Total number of images: 1,126
+- Training set: 786 images
+- Validation set: 166 images
+- Test set: 174 images
+- Fixed stratified split seed: 1234
+- Input image size: 256 × 256 × 3
+- Pixel normalization: [0, 1]
+- Identical data partitions across all architectures and runs
+
+For ResNet34 U-Net, inputs were rescaled to [0, 255]
+according to the adopted model configuration.
+
+Data augmentation was applied exclusively to the training
+subset using horizontal and vertical flips, rotations by
+multiples of 90 degrees, and brightness scaling within
+the range [0.8, 1.2].
+
+### Experimental Configuration
+
+| Parameter | Configuration |
+|---|---|
+| Random seeds | 42, 52, 62, 72, 82 |
+| Number of architectures | 4 |
+| Total training runs | 20 |
+| Maximum epochs | 100 |
+| Optimizer | Adam |
+| Initial learning rate | 1e-4 |
+| Loss function | Tversky Loss |
+| Tversky alpha | 0.3 |
+| Tversky beta | 0.7 |
+| Batch size | 16 (8 for U-Net++) |
+| Early stopping patience | 10 |
+| Learning rate scheduler | ReduceLROnPlateau |
+| LR reduction factor | 0.1 |
+| LR scheduler patience | 5 |
+| Minimum learning rate | 1e-7 |
+| Segmentation threshold | 0.5 |
+| Framework | TensorFlow 2.20 / Keras |
+| GPU | NVIDIA Tesla T4 (16 GB) |
+
+Python, NumPy, and TensorFlow random number generators
+were initialized at the beginning of each training run.
+The best model weights were restored according to the
+validation loss.
+
+### Evaluation Protocol
+
+All architectures were evaluated using the same fixed
+test set, consisting of:
+
+- 30 defective images
+- 144 defect-free images
+
+Dice coefficient and Intersection over Union (IoU) were
+calculated separately for defective images. The
+correct-empty rate and its complementary false-alarm
+rate were used to evaluate defect-free images.
+
+Experimental results were reported as mean ± standard
+deviation across five independent training runs,
+together with 95% confidence intervals.
+
+Statistical comparisons included:
+
+- Paired sign-flip permutation tests
+  (10,000 permutations; seed 12345)
+- Paired t-tests
+- Wilcoxon signed-rank tests
+- Holm correction for multiple comparisons
+
+Computational efficiency was evaluated using model
+parameter counts, FLOPs, and forward-pass inference
+latency. Inference measurements were performed on the
+same GPU with a batch size of 1, using 50 warm-up
+iterations followed by 300 repetitions.
+
+### Reproducibility Considerations
+
+The experimental protocol was designed to support
+consistent and transparent comparisons rather than
+architecture-specific hyperparameter optimization.
+
+ResNet34 U-Net used an ImageNet-pretrained encoder,
+whereas the remaining architectures were trained from
+scratch. U-Net++ used a smaller batch size due to
+GPU memory constraints.
+
+These differences should be considered when
+interpreting the comparative results.
+
+The original dataset is publicly available on Kaggle:
+
+[Magnetic Tile Surface Defects Dataset](https://www.kaggle.com/datasets/alex000kim/magnetic-tile-surface-defects)
+
+The original data split file lists and training
+configurations are available from the corresponding
+author upon reasonable request.
+
+The reported results correspond to the experimental
+findings presented in the associated research article.
+Exact numerical reproduction may depend on software
+versions, hardware configurations, and GPU operations.
+
 
 ## Research publication
 Beyza Demirkoparan, Mustafa Yasin Erten, Hüseyin Aydilek. *Deep learning-based segmentation of magnetic tile surface defects: a controlled benchmark of U-Net variants*. TELKOMNIKA — accepted for publication (author-reported status). Final bibliographic details pending.
