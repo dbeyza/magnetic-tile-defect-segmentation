@@ -1,0 +1,5 @@
+model,defect_dice_mean,defect_dice_sd,defect_iou_mean,defect_iou_sd,correct_empty_mean,correct_empty_sd,inference_ms_mean
+U-Net,0.533,0.132,0.42,0.12,0.829,0.221,8.62
+Attention U-Net,0.542,0.117,0.426,0.114,0.847,0.14,9.2
+ResNet34 U-Net,0.673,0.058,0.556,0.052,0.99,0.009,10.1
+U-Net++,0.593,0.042,0.471,0.044,0.875,0.081,20.23
