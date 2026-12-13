@@ -1,5 +1,14 @@
 # Magnetic Tile Surface Defect Segmentation
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
+![Keras](https://img.shields.io/badge/Keras-D00000?style=for-the-badge&logo=keras&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
+![Computer Vision](https://img.shields.io/badge/Computer_Vision-52677C?style=for-the-badge)
+![Deep Learning](https://img.shields.io/badge/Deep_Learning-6741A5?style=for-the-badge)
+
+![Publication](https://img.shields.io/badge/TELKOMNIKA-Accepted-success)
+
 **Controlled benchmark of four U-Net variants for industrial visual inspection.**
 
 Python · TensorFlow / Keras · Computer Vision · Semantic Segmentation
@@ -251,6 +260,17 @@ findings presented in the associated research article.
 Exact numerical reproduction may depend on software
 versions, hardware configurations, and GPU operations.
 
+
+## My Contributions
+
+- Literature review on deep learning-based image segmentation.
+- Dataset preparation and image preprocessing.
+- Implementation of U-Net-based segmentation architectures.
+- Model training and hyperparameter configuration.
+- Evaluation using Dice coefficient and IoU metrics.
+- Comparative analysis of segmentation performance.
+- Visualization and interpretation of experimental results.
+- Research manuscript preparation and revision.
 
 ## Research publication
 Beyza Demirkoparan, Mustafa Yasin Erten, Hüseyin Aydilek. *Deep learning-based segmentation of magnetic tile surface defects: a controlled benchmark of U-Net variants*. TELKOMNIKA — accepted for publication (author-reported status). Final bibliographic details pending.
